@@ -18,3 +18,9 @@ Keep public prose natural and technically specific, and update
 `docs/documentation-status.json` when the documentation inventory changes. Do
 not commit, push, create a pull request, or change repository settings unless
 the founder explicitly asks. Fail closed whenever authority is unclear.
+
+Portfolio work must favor meaningful, reviewable contributions over activity
+counts. Documentation is part of acceptance criteria, release states must match
+verified repository and deployment evidence, and artificial commits are not
+permitted. Preserve legitimate author attribution; do not rewrite or claim work
+performed by another contributor.

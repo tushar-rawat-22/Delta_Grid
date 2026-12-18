@@ -165,10 +165,17 @@ The web and founder surfaces have an independent locked Node dependency graph:
 ```bash
 cd web
 npm run install:locked-safe
+npm run audit:locked
 npm run check
 ```
 
-That check covers the static observer, authenticated founder routes, research API, data collectors, deterministic metrics, D1 schema, security boundaries, and Cloudflare Worker dry run.
+The installer compares every locked lifecycle-script package with the exact reviewed
+surface in `web/scripts/dependency-policy.json`, installs with lifecycle scripts
+disabled, and rebuilds only the reviewed packages. The audit requires a clean
+runtime graph and rejects unrecorded full-graph advisories. `npm run check` covers
+the static observer, authenticated founder routes, research API, data collectors,
+deterministic metrics, D1 schema, security boundaries, and Cloudflare Worker dry
+run.
 
 ## Documentation
 
