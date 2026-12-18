@@ -39,6 +39,8 @@ Compromise of the public observer must not provide a path to the founder Worker,
 
 ## Production release automation
 
+- Node dependencies are exact and lockfile-backed; CI installs them with lifecycle scripts disabled, rejects any install-script package outside the exact reviewed policy, and explicitly rebuilds only that bounded package set;
+- runtime and full dependency audits fail on unexpected advisories rather than suppressing them, and dependency overrides remain exact so transitive security corrections are reviewable in the lockfile;
 - GitHub release jobs expose Cloudflare production credentials only to the individual Wrangler steps that require Cloudflare API access;
 - dependency installation, audits, compilation, tests, repository-boundary verification and anonymous live-boundary checks run without those credentials;
 - public and founder deployment jobs run only when the workflow dispatch itself targets `refs/heads/main`, preventing accidental execution of a stale or feature-branch workflow definition;
